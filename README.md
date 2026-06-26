@@ -81,10 +81,30 @@ See the `SpecsForge` framework and `TDV` mode in action! This video gives a prac
 
 I recommend always starting with these foundational rules in your `.cursor/rules` directory:
 
--   [`00-cursor-rules.md`](./.cursor/rules/00-cursor-rules.md): Defines the general structure and guidelines for your cursor rules.
--   [`01-mdc-guidelines.md`](./.cursor/rules/01-mdc-guidelines.md): Provides specific instructions for working with `.mdc` (Markdown Custom) rule files.
+-   [`00-cursor-rules.mdc`](./.cursor/rules/00-cursor-rules.mdc): Defines the general structure and guidelines for your cursor rules.
+-   [`01-mdc-guidelines.mdc`](./.cursor/rules/01-mdc-guidelines.mdc): Provides specific instructions for working with `.mdc` (Markdown Custom) rule files.
 
 Dive into the `.cursor/rules` directory in this repository to find my collection of reusable rules. Feel free to pick and choose what you need!
+
+### Installing Rules Across Projects
+
+Use the included installer to deploy rules globally or into specific projects:
+
+```bash
+# Core rules in ~/.cursor/rules (applies across all projects)
+./scripts/install-rules.sh --global --bundle core --link
+
+# Tech-stack rules into a project
+./scripts/install-rules.sh --target /path/to/my-app --bundle python --bundle web
+
+# Everything into a project
+./scripts/install-rules.sh --target /path/to/my-app --all
+
+# Preview without writing files
+./scripts/install-rules.sh --target /path/to/my-app --bundle python --dry-run
+```
+
+Available bundles: `core`, `docs`, `python`, `web`, `devops`, `cpp`, `game`, `ai`, `misc`. Run `./scripts/install-rules.sh --list-bundles` for details.
 
 ---
 
